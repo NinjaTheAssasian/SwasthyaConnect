@@ -1,10 +1,10 @@
 import google.generativeai as genai
-import os
-from dotenv import load_dotenv
 
-load_dotenv()
+import streamlit as st
 
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+
+genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
+
 
 model = genai.GenerativeModel("models/gemini-flash-latest")
 def analyze_symptoms(symptoms):
